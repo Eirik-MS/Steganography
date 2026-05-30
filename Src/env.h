@@ -6,3 +6,4 @@
 #define BMPFILEHEADER_ERROR -1
 #define ARGPARSE_ERROR -2
 #define ENOMEM -3
+#define WRITEERR -4

@@ -36,11 +36,6 @@ char *build_filepath(const char *dir, const char *filename) {
     memcpy(result + dir_len + 1, filename, file_len);
     result[dir_len + 1 + file_len] = '\0';
 
-    if (access(result, F_OK) != 0) {
-        fprintf(stderr, "Error: file '%s' does not exist\n", result);
-        free(result);
-        return NULL;
-    }
     #ifdef VERBOSE_DEBUG
     printf("Constructed filepath: %s\n", result);
     #endif

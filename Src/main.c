@@ -26,11 +26,20 @@ int main (int argc, char *argv[]) {
         BMPImage_t Image = {0}; 
         num_of_img = 1;
         printf("Distributing with k=%d and n=%d\n", options.k, options.n);
-        if (read_bmp_file(options.filepath, &Image) != 0){
+        if (read_bmp_file(options.filepath, options.image_name, &Image)){
             return BMPFILEHEADER_ERROR;
         }
         //TODO: Implement the distribution logic here. 
 
+        for(int i = 0; i<30; i++){
+            printf("0x%X ", Image.pixel[i]);
+            if (i % 10 == 0){printf("\n");}
+        }
+        printf("\n");
+        //add "shadow" to folder path:
+        printf("Starting image write");
+        char * writepath = build_filepath(options.filepath, "shadows");
+        write_bmp_file(&Image, writepath, options.image_name);
  
         free_bmp_img(&Image);
     } else {
@@ -41,7 +50,7 @@ int main (int argc, char *argv[]) {
         num_of_img = bmp_files->count;
         BMPImage_t *ImageList = malloc(sizeof(BMPImage_t)*num_of_img);
         for (int img = 0; img < num_of_img; img++){
-            if (read_bmp_file(bmp_files->items[img], &ImageList[img]) != 0){
+            if (read_bmp_file(options.filepath,bmp_files->items[img], &ImageList[img]) != 0){
                 free(ImageList);
                 return BMPFILEHEADER_ERROR;
             }
