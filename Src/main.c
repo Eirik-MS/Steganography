@@ -31,7 +31,8 @@ int main (int argc, char *argv[]) {
         BMPImage_t Image = {0}; 
         num_of_img = 1;
         printf("Distributing with k=%d and n=%d\n", options.k, options.n);
-        if (read_bmp_file(options.filepath, options.image_name, &Image)){
+        char *compleatePATH = build_filepath(options.filepath, options.image_name);
+        if (read_bmp_file(compleatePATH, &Image)){
             return BMPFILEHEADER_ERROR;
         }
         if (Image.infoHeader.biBitCount != 8) {
@@ -159,7 +160,7 @@ int main (int argc, char *argv[]) {
         free(R);
         free_stringlist(candidates);
         free_bmp_img(&Image);
-        free(writepath);
+        //free(compleatePATH);
     } else {
         //---------------------------------------------------------------------
         //Finding all the bmp files in the directory

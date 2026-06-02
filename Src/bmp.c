@@ -11,9 +11,9 @@
 static int has_bmp_extension(const char *filename);
 
 //TODO: Add reading of colour table
-int read_bmp_file(char * filepath, char *filename, BMPImage_t *image){
+int read_bmp_file(char * compleatePATH, BMPImage_t *image){
     
-    char *compleatePATH = build_filepath(filepath, filename);
+    //char *compleatePATH = build_filepath(filepath, filename);
     if (access(compleatePATH, F_OK) != 0) {
         fprintf(stderr, "Error: file '%s' does not exist\n", compleatePATH);
         free(compleatePATH);

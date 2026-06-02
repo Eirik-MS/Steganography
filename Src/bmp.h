@@ -56,7 +56,7 @@ StringList_t *find_validate_bmp_files(char * filepath);
  * 
  * @return: 0 on success, or an error code if it encounters issues
  */
-int read_bmp_file(char * filepath, char *filename, BMPImage_t *image);
+int read_bmp_file(char *compleatePATH, BMPImage_t *image);
 
 /**
  *-----------------------------------------------------
