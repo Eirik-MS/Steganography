@@ -85,9 +85,9 @@ help: ## Show this help message
 	@echo ""
 	@echo "Override test arguments with ARGS=\"...\""
 	@echo "  Example: make memtest ARGS=\"-r -secret out.bmp -k 2 -dir Images\""
-	@echo "Add extra debug prints with CFLAGS+="-DVERBOSE_DEBUG" after a command"
+	@echo "Add extra debug prints with CFLAGS+=-DVERBOSE_DEBUG after a command"
 	@echo "  Example: make clean"
-	@echo "           make run CFLAGS+="-DVERBOSE_DEBUG"
+	@echo "           make run CFLAGS+=-DVERBOSE_DEBUG"
 
 clean:
 	rm -rf $(BUILD_DIR) $(TARGET) $(TARGET_SAN)
