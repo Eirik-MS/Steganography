@@ -31,17 +31,14 @@ int main (int argc, char *argv[]) {
         }
         //TODO: Implement the distribution logic here. 
 
-        for(int i = 0; i<30; i++){
-            printf("0x%X ", Image.pixel[i]);
-            if (i % 10 == 0){printf("\n");}
-        }
-        printf("\n");
+        
         //add "shadow" to folder path:
         printf("Starting image write");
         char * writepath = build_filepath(options.filepath, "shadows");
         write_bmp_file(&Image, writepath, options.image_name);
  
         free_bmp_img(&Image);
+        free(writepath);
     } else {
         //---------------------------------------------------------------------
         //Finding all the bmp files in the directory

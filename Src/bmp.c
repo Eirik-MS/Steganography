@@ -83,15 +83,10 @@ int read_bmp_file(char * filepath, char *filename, BMPImage_t *image){
     }
     fread(image->pixel, 1, image->infoHeader.biSizeImage, file);
     
-    //#ifdef VERBOSE_DEBUG
+    #ifdef VERBOSE_DEBUG
     printFileHeader(image->fileHeader);
     printImageHeader(image->infoHeader);
-    for (int i = 0; i < 70; i++){
-        printf("0x%X ", image->pixel[i]);   // uppercase
-        if (i%10 == 0) {printf("\n");}
-    }
-    printf("\n");
-    //#endif
+    #endif
     
     free(compleatePATH);
     fclose(file);
@@ -129,14 +124,10 @@ int write_bmp_file(BMPImage_t *image, char *filepath, char *filename){
         written_bytes = 0;
     }
 
-    for(int i = 0; i<30; i++){
-            printf("0x%X ", image->pixel[i]);
-            if (i % 10 == 0){printf("\n");}
-        }
-    printf("\n");
 
     //Move wite pointer to the correct offset byte according to the header and then write
-    //fseek(file, image->fileHeader.pxOffsetBits, SEEK_SET);
+    //Incase there is any form of padding
+    fseek(file, image->fileHeader.pxOffsetBits, SEEK_SET);
     written_bytes += fwrite(image->pixel, 1, image->infoHeader.biSizeImage, file);
     printf("Wrote %d bytes of pixels", written_bytes);
     if (written_bytes != image->infoHeader.biSizeImage) {
