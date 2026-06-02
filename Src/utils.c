@@ -45,20 +45,29 @@ char *build_filepath(const char *dir, const char *filename) {
 
 int verify_make_folder(char * filename){
     struct stat st;
-    if (mkdir(filename, 0755) == 0) {
-        return 1;
-    } else if (errno == EEXIST) {
-        if (stat("mydir", &st) == 0 && S_ISDIR(st.st_mode)) {
-            // It exists and is a directory
-            return 1;
+
+    // 1. Check if the directory already exists (using stat)
+    if (stat(filename, &st) == 0) {
+        if (S_ISDIR(st.st_mode)) {
+            printf("Info: Directory '%s' already exists.\n", filename);
+            return 1; 
         } else {
-            return 0;
+            perror("Error");
+            fprintf(stderr, "Path %s exists but is not a directory.\n", filename);
+            return 0; // Failure
         }
+    }
+
+    // 2. If stat failed (meaning the path does not exist), try to create it.
+    if (mkdir(filename, 0755) == 0) {
+        printf("Info: Directory '%s' created successfully.\n", filename);
+        return 1;
     } else {
-        perror("mkdir");
+        perror("mkdir failed");
         return 0;
     }
 }
+
 
 
 void free_stringlist(StringList_t * list){
