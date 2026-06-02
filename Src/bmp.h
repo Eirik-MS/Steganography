@@ -66,23 +66,12 @@ int read_bmp_file(char * filepath, char *filename, BMPImage_t *image);
 void free_bmp_img(BMPImage_t *image);
 
 /**
- * @brief Create and write a bmp image to disk
- * 
- * @param : image - a pointer to a BMPImage_t struct containing the data for the image
- * @param: filepath - a string representing the path where the bmp image will be written
- * @param: filename - a string representing the name of the file that will be created
- * 
- * @return: 1 on sucsess
- */
-int write_bmp_file(BMPImage_t *image, char *filepath, char *filename);
-
- void printFileHeader(BMPFileHeader_t fileHeader);
- void printImageHeader(BMPImageHeader_t imageHeader);
-
-/**
  * @brief: Create and write a bmp image to disk.
  * @param: image - pointer to BMPImage_t with headers and pixel buffer
  * @param: outpath - full path (including filename) where to write the BMP
  * @return: 0 on success, non-zero on failure
  */
 int write_bmp_file(BMPImage_t *image, const char *outpath);
+
+void printFileHeader(BMPFileHeader_t fileHeader);
+void printImageHeader(BMPImageHeader_t imageHeader);

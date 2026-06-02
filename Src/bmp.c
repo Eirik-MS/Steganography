@@ -99,55 +99,6 @@ int read_bmp_file(char * filepath, char *filename, BMPImage_t *image){
     return 0;
 }
 
-int write_bmp_file(BMPImage_t *image, char *filepath, char *filename){
-    if (!verify_make_folder(filepath)){
-        return WRITEERR;
-    }
-    char *outputfile = build_filepath(filepath, filename);
-
-    if (access(outputfile, F_OK) != 0) {
-        fprintf(stderr, "Info: file '%s' does not exist\n", outputfile);
-    }
-
-    FILE *file = fopen(outputfile, "wb");
-    if (!file){
-        free(outputfile);
-        return WRITEERR;
-    }
-    //Write the header
-    int written_bytes = 0;
-    written_bytes += fwrite(&image->fileHeader, 1, sizeof(BMPFileHeader_t), file);
-    written_bytes += fwrite(&image->infoHeaderSize, 1, sizeof(uint32_t), file);
-    written_bytes += fwrite(&image->infoHeader, 1, sizeof(BMPImageHeader_t), file);
-    printf("Written Header with %d bytes\n", written_bytes);
-    written_bytes = 0;
-
-    // Write color table if it exist
-    if (image->colorTab != NULL && image->colorTabSize > 0) {
-        printf("Adding colour tab");
-        written_bytes += fwrite(image->colorTab, 1, image->colorTabSize, file);
-        printf("colortable of %d bytes", written_bytes);
-        written_bytes = 0;
-    }
-
-
-    //Move wite pointer to the correct offset byte according to the header and then write
-    //Incase there is any form of padding
-    fseek(file, image->fileHeader.pxOffsetBits, SEEK_SET);
-    written_bytes += fwrite(image->pixel, 1, image->infoHeader.biSizeImage, file);
-    printf("Wrote %d bytes of pixels", written_bytes);
-    if (written_bytes != (int) image->infoHeader.biSizeImage) {
-        fclose(file);
-        free(outputfile);
-        return WRITEERR;
-    }
-
-    fclose(file);
-    free(outputfile);
-    return 1;
-}
-
-
 StringList_t *find_validate_bmp_files(char * filepath){
     // Arbitrary initial size, will be resized if needed.
     StringList_t *list = malloc(sizeof(StringList_t));
