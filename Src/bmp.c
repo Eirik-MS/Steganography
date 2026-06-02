@@ -130,7 +130,7 @@ int write_bmp_file(BMPImage_t *image, char *filepath, char *filename){
     fseek(file, image->fileHeader.pxOffsetBits, SEEK_SET);
     written_bytes += fwrite(image->pixel, 1, image->infoHeader.biSizeImage, file);
     printf("Wrote %d bytes of pixels", written_bytes);
-    if (written_bytes != image->infoHeader.biSizeImage) {
+    if (written_bytes != (int) image->infoHeader.biSizeImage) {
         fclose(file);
         free(outputfile);
         return WRITEERR;
