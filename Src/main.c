@@ -30,6 +30,8 @@ int main (int argc, char *argv[]) {
             return BMPFILEHEADER_ERROR;
         }
         //TODO: Implement the distribution logic here. 
+        BMPImage_t *shadow_img_list = malloc(sizeof(BMPImage_t)*options.k);
+        distribute_secret(&Image, options.k, options.n, shadow_img_list);
 
         
         //add "shadow" to folder path:
