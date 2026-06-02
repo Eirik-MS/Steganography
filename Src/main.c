@@ -82,6 +82,7 @@ int main (int argc, char *argv[]) {
             free_bmp_img(&tmp);
         }
 
+        //REMOVE: this is checked in argparse
         int n = options.n;
         if (n <= 0) n = available;
         if (n < options.k) {
@@ -97,12 +98,12 @@ int main (int argc, char *argv[]) {
         /* Generate seed and random table R */
         uint16_t seed = (uint16_t)(rand() & 0xFFFF);
         prng_set_seed((int64_t)seed);
-        uint8_t *R = malloc(padded_len);
+        uint8_t *R = malloc(padded_len); //FIXME
         if (!R) { free_stringlist(candidates); free_bmp_img(&Image); return ENOMEM; }
         prng_fill_bytes(R, padded_len);
 
         /* Compute Q = O XOR R, padding with zeros beyond the original length */
-        uint8_t *Q = calloc(padded_len, 1);
+        uint8_t *Q = calloc(padded_len, 1); //FIXME: 
         if (!Q) { free(R); free_stringlist(candidates); free_bmp_img(&Image); return ENOMEM; }
         memcpy(Q, Image.pixel, pixel_count);
         xor_with_table(Q, R, padded_len);
