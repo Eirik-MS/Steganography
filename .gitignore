@@ -1,3 +1,5 @@
+#IDE
+.idea/
 
 #build files
 Build/
@@ -11,3 +13,7 @@ __MACOSX/
 
 pixlhide
 pixlhide.exe
+
+Paper.md
+Permutation_Table.md
+Context.md

@@ -42,6 +42,30 @@ int read_bmp_file(char * filepath, BMPImage_t *image){
     image->width = image->infoHeader.biWidth;
     image->height = image->infoHeader.biHeight;
 
+    /* Compute biSizeImage if zero (uncompressed BMPs often set it to 0) */
+    if (image->infoHeader.biSizeImage == 0) {
+        int bitsPerPixel = image->infoHeader.biBitCount;
+        int rowBytes = ((bitsPerPixel * image->width + 31) / 32) * 4;
+        int h = image->height < 0 ? -image->height : image->height;
+        image->infoHeader.biSizeImage = (uint32_t)((long)rowBytes * (long)h);
+    }
+
+    /* Read color table if present: color table sits between headers and pixel data */
+    long palette_bytes = (long)image->fileHeader.pxOffsetBits - (14 + image->infoHeaderSize);
+    if (palette_bytes > 0) {
+        image->colorTabSize = (int)palette_bytes;
+        image->colorTab = malloc(image->colorTabSize);
+        if (!image->colorTab) {
+            fprintf(stderr, "Error: Could not allocate memory for color table\n");
+            fclose(file);
+            return ENOMEM;
+        }
+        fread(image->colorTab, 1, image->colorTabSize, file);
+    } else {
+        image->colorTab = NULL;
+        image->colorTabSize = 0;
+    }
+
     fseek(file, image->fileHeader.pxOffsetBits, SEEK_SET);
     image->pixel = malloc(image->infoHeader.biSizeImage);
     if (image->pixel == NULL) {
@@ -117,7 +141,37 @@ StringList_t *find_validate_bmp_files(char * filepath){
     return list;
 }
 
+int write_bmp_file(BMPImage_t *image, const char *outpath) {
+    if (image == NULL || outpath == NULL) return -1;
+    FILE *out = fopen(outpath, "wb");
+    if (!out) {
+        fprintf(stderr, "Error: Could not open output file %s\n", outpath);
+        return -1;
+    }
 
+    /* Write file header */
+    fwrite(&image->fileHeader, sizeof(BMPFileHeader_t), 1, out);
+    /* Write info header size then header */
+    fwrite(&image->infoHeaderSize, sizeof(uint32_t), 1, out);
+    fwrite(&image->infoHeader, sizeof(BMPImageHeader_t), 1, out);
+    /* Write color table if present */
+    if (image->colorTab && image->colorTabSize > 0) {
+        fwrite(image->colorTab, 1, image->colorTabSize, out);
+    }
+    /* Ensure we are at pxOffsetBits */
+    long cur = ftell(out);
+    if (cur < (long)image->fileHeader.pxOffsetBits) {
+        size_t pad = (size_t)image->fileHeader.pxOffsetBits - (size_t)cur;
+        unsigned char *zeros = calloc(pad, 1);
+        if (zeros) {
+            fwrite(zeros, 1, pad, out);
+            free(zeros);
+        }
+    }
+    fwrite(image->pixel, 1, image->infoHeader.biSizeImage, out);
+    fclose(out);
+    return 0;
+}
 
 void free_bmp_img(BMPImage_t *image) {
     if (image->pixel) {
@@ -151,7 +205,7 @@ void printImageHeader(BMPImageHeader_t imageHeader) {
    printf("Bits per Pixel: %d.\n", imageHeader.biBitCount);
    printf("Compression: %d.\n", imageHeader.biCompression);
    printf("Image size: %d.\n", imageHeader.biSizeImage);
-   printf("Preferred resolution in pixels per meter (X-Y): %d-%d.\n", imageHeader.biXPelsPerMeter, imageHeader.biYPelPerMeter);
+   printf("Preferred resolution in pixels per meter (X-Y): %d-%d.\n", imageHeader.biXPelsPerMeter, imageHeader.biYPelsPerMeter);
    printf("Number color map: %d.\n", imageHeader.biClrUsed);
    printf("Number of significant colors: %d.\n", imageHeader.biClrImportant);
 }

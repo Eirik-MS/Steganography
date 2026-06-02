@@ -2,6 +2,8 @@
 
 #include <stdint.h>
 
+#include "utils.h"
+
 typedef struct BmpFileHeader {
    char bfType[2];
    uint32_t bfSize;
@@ -18,7 +20,7 @@ typedef struct BmpImageHeader {
     uint32_t biCompression;
     uint32_t biSizeImage;
     int32_t biXPelsPerMeter;
-    int32_t biYPelPerMeter;
+    int32_t biYPelsPerMeter;
     uint32_t biClrUsed;
     uint32_t biClrImportant;  
 } __attribute__ ((packed)) BMPImageHeader_t;
@@ -63,5 +65,13 @@ int read_bmp_file(char * filepath, BMPImage_t *image);
  */
  void free_bmp_img(BMPImage_t *image);
 
-void printFileHeader(BMPFileHeader_t fileHeader);
-void printImageHeader(BMPImageHeader_t imageHeader);
+ void printFileHeader(BMPFileHeader_t fileHeader);
+ void printImageHeader(BMPImageHeader_t imageHeader);
+
+/**
+ * @brief: Create and write a bmp image to disk.
+ * @param: image - pointer to BMPImage_t with headers and pixel buffer
+ * @param: outpath - full path (including filename) where to write the BMP
+ * @return: 0 on success, non-zero on failure
+ */
+int write_bmp_file(BMPImage_t *image, const char *outpath);
