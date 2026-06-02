@@ -1,6 +1,8 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <sys/stat.h>
+#include <sys/types.h>
 
 #include "argparse.h"
 #include "utils.h"
@@ -20,6 +22,7 @@ int main (int argc, char *argv[]) {
     if (argparse(argc, argv, &options) != 0){
         return ARGPARSE_ERROR;
     }
+    
 
 
     if (options.distribute){
@@ -28,7 +31,7 @@ int main (int argc, char *argv[]) {
         BMPImage_t Image = {0}; 
         num_of_img = 1;
         printf("Distributing with k=%d and n=%d\n", options.k, options.n);
-        if (read_bmp_file(options.filepath, &Image) != 0){
+        if (read_bmp_file(options.filepath, options.image_name, &Image)){
             return BMPFILEHEADER_ERROR;
         }
         if (Image.infoHeader.biBitCount != 8) {
@@ -156,6 +159,7 @@ int main (int argc, char *argv[]) {
         free(R);
         free_stringlist(candidates);
         free_bmp_img(&Image);
+        free(writepath);
     } else {
         //---------------------------------------------------------------------
         //Finding all the bmp files in the directory

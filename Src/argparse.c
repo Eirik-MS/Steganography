@@ -62,14 +62,11 @@ int argparse(int argc, char *argv[], ProgramOptions *options) {
         }
     }
 
-    // In recovery mode, we expect the directory to contain the shares, not a single image file
-    if (options->distribute) {
-        options->filepath = build_filepath(dirptr, options->image_name);
-    } else {
-        options->filepath = malloc(strlen(dirptr) + 1);
-        memcpy(options->filepath, dirptr, strlen(dirptr) + 1);
-        options->filepath[strlen(dirptr)] = '\0';
-    }
+    //filepath should always contain only the filepath
+    options->filepath = malloc(strlen(dirptr) + 1);
+    memcpy(options->filepath, dirptr, strlen(dirptr) + 1);
+    options->filepath[strlen(dirptr)] = '\0';
+    
 
     if ((options->k < 2 || options->n < options->k) && options->distribute) {
         fprintf(stderr, "Error: requires 2 <= k <= n\n");
