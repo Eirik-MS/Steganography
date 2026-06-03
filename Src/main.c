@@ -120,6 +120,19 @@ int main (int argc, char *argv[]) {
 
         /* Embed each share into a carrier and write to disk as shadow_<i+1>_<basename>.bmp in same dir */
         int embedded = 0;
+
+        /* Create shadows directory if it doesn't exist */
+        char shadow_dir[1200];
+        snprintf(shadow_dir, sizeof(shadow_dir), "%s/shadows", dirbuf);
+
+        struct stat st = {0};
+        if (stat(shadow_dir, &st) == -1) {
+            if (mkdir(shadow_dir, 0755) != 0) {
+                perror("mkdir");
+                return -1;
+            }
+        }
+
         printf("Num of candidates: %d, n: %d,and its statment, ", candidates->count, n);
         printf("%s", embedded < n ? "true\n" : "false\n");
         for (int i = 0; i < candidates->count && embedded < n; ++i) {
@@ -143,7 +156,7 @@ int main (int argc, char *argv[]) {
             char *base = strrchr(orig, '/');
             const char *basename = base ? base+1 : orig;
             char outpath[1200];
-            snprintf(outpath, sizeof(outpath), "%s/shadow_%d_%s", dirbuf, embedded+1, basename);
+            snprintf(outpath, sizeof(outpath), "%s/shadow_%d_%s", shadow_dir, embedded + 1, basename);
 
             if (stego_embed_bytes(&carrier, shares[embedded], share_len, options.k, seed, (uint16_t)(embedded+1)) != 0) {
                 fprintf(stderr, "Warning: failed to embed into %s\n", orig);
