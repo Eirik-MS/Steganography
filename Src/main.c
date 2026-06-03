@@ -41,6 +41,7 @@ int main (int argc, char *argv[]) {
             return BMPFILEHEADER_ERROR;
         }
 
+        //FIXME: This error check should be in read_bmp_file 
         size_t pixel_count = Image.infoHeader.biSizeImage;
         if (pixel_count == 0) {
             fprintf(stderr, "Error: empty image\n");
@@ -61,7 +62,7 @@ int main (int argc, char *argv[]) {
             strcpy(dirbuf, ".");
         }
 
-        StringList_t *candidates = find_validate_bmp_files(dirbuf);
+        StringList_t *candidates = find_validate_bmp_files(dirbuf); //Works when using options.filepath instead of dirbuf
         if (candidates == NULL) {
             fprintf(stderr, "Error: could not list carrier files in %s\n", dirbuf);
             free_bmp_img(&Image);
@@ -119,14 +120,23 @@ int main (int argc, char *argv[]) {
 
         /* Embed each share into a carrier and write to disk as shadow_<i+1>_<basename>.bmp in same dir */
         int embedded = 0;
+        printf("Num of candidates: %d, n: %d,and its statment, ", candidates->count, n);
+        printf("%s", embedded < n ? "true\n" : "false\n");
         for (int i = 0; i < candidates->count && embedded < n; ++i) {
+            printf("Starting embedding process\n");
             if (strcmp(candidates->items[i], options.filepath) == 0) {
+                printf("strcmp failed");
                 continue;
             }
             BMPImage_t carrier = {0};
-            if (read_bmp_file(candidates->items[i], &carrier) != 0) continue;
+            if (read_bmp_file(candidates->items[i], &carrier) != 0) {
+                printf("Failed to read file\n");
+                continue; //No need to check if !=0 its default
+            }
+
             if (!(carrier.infoHeader.biBitCount == 8 && carrier.infoHeader.biWidth == Image.infoHeader.biWidth && carrier.infoHeader.biHeight == Image.infoHeader.biHeight)) {
                 free_bmp_img(&carrier);
+                printf("Wrong dimentions\n");
                 continue;
             }
             char *orig = candidates->items[i];
@@ -161,7 +171,7 @@ int main (int argc, char *argv[]) {
         free(R);
         free_stringlist(candidates);
         free_bmp_img(&Image);
-        //free(compleatePATH);
+        free(compleatePATH);
     } else {
         //---------------------------------------------------------------------
         //Finding all the bmp files in the directory

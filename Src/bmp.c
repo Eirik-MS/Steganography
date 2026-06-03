@@ -94,7 +94,7 @@ int read_bmp_file(char * compleatePATH, BMPImage_t *image){
     printImageHeader(image->infoHeader);
     #endif
     
-    free(compleatePATH);
+    //free(compleatePATH);
     fclose(file);
     return 0;
 }
@@ -151,6 +151,10 @@ StringList_t *find_validate_bmp_files(char * filepath){
             list->items = new_list;
         }
     }    
+    printf("list count: %d, capacity: %d, and elements:\n", list->count, list->capacity);
+    for (int i = 0; i < list->count; i++) {
+        printf("  %s\n", list->items[i]);
+    }
 
     closedir(dir);
     return list;

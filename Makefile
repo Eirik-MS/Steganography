@@ -2,7 +2,7 @@
 
 # Compiler and flags
 CC      := gcc
-CFLAGS  := -Wall -Wextra -g -O0 -DVERBOSE_DEBUG
+CFLAGS  := -Wall -Wextra -g -O0 #-DVERBOSE_DEBUG
 CFLAGS_RELEASE := -Wall -Wextra -O2
 LDFLAGS :=
 
@@ -24,7 +24,7 @@ OBJS_SAN := $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.san.o,$(SRCS))
 
 # Default test parameters (override on command line: make memtest ARGS="-r ...")
 ARGS ?= -d -secret Evassd.bmp -k 2 -n 3 -dir Images
-ARGS2 ?= -r -secret recovered.bmp -k 2 -n 3 -dir Images/shadow
+ARGS2 ?= -r -secret recovered.bmp -k 2 -dir Images
 
 
 # Default target
