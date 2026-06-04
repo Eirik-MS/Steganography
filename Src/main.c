@@ -62,7 +62,7 @@ int main (int argc, char *argv[]) {
             strcpy(dirbuf, ".");
         }
 
-        StringList_t *candidates = find_validate_bmp_files(dirbuf); //Works when using options.filepath instead of dirbuf
+        StringList_t *candidates = find_validate_bmp_files(options.filepath); //Works when using options.filepath instead of dirbuf
         if (candidates == NULL) {
             fprintf(stderr, "Error: could not list carrier files in %s\n", dirbuf);
             free_bmp_img(&Image);
