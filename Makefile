@@ -2,7 +2,7 @@
 
 # Compiler and flags
 CC      := gcc
-CFLAGS  := -Wall -Wextra -g -O0 #-DVERBOSE_DEBUG
+CFLAGS  := -Wall -Wextra -g -O0 -DVERBOSE_DEBUG
 CFLAGS_RELEASE := -Wall -Wextra -O2
 LDFLAGS :=
 
@@ -16,11 +16,22 @@ BUILD_DIR := Build
 # Output binary names
 TARGET     := pixlhide
 TARGET_SAN := $(BUILD_DIR)/pixlhide_san
+TARGET_BMPINF := bmpinf
 
 # Source and object files
 SRCS := $(wildcard $(SRC_DIR)/*.c)
 OBJS     := $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.o,$(SRCS))
 OBJS_SAN := $(patsubst $(SRC_DIR)/%.c,$(BUILD_DIR)/%.san.o,$(SRCS))
+
+BMPINF_SRCS := \
+	$(SRC_DIR)/bmp_header_info/bmpinf.c \
+	$(SRC_DIR)/bmp.c \
+	$(SRC_DIR)/utils.c
+
+BMPINF_OBJS := \
+	$(BUILD_DIR)/bmp_header_info/bmpinf.o \
+	$(BUILD_DIR)/bmp.o \
+	$(BUILD_DIR)/utils.o
 
 # Default test parameters (override on command line: make memtest ARGS="-r ...")
 ARGS ?= -d -secret Evassd.bmp -k 2 -n 3 -dir Images
@@ -28,7 +39,7 @@ ARGS2 ?= -r -secret recovered.bmp -k 2 -dir Images
 
 
 # Default target
-all: $(TARGET) ## Build the program with debug symbols
+all: $(TARGET) $(TARGET_BMPINF)## Build the program with debug symbols
 
 # --- Build folder and other targets -------------------------------------
 
@@ -41,11 +52,15 @@ $(BUILD_DIR)/%.o: $(SRC_DIR)/%.c | $(BUILD_DIR)
 $(TARGET_SAN): $(OBJS_SAN)
 	$(CC) $(CFLAGS) $(SAN_FLAGS) $^ -o $@ $(LDFLAGS)
 
+$(TARGET_BMPINF): $(BMPINF_OBJS)
+	$(CC) $(CFLAGS) $^ -o $@ $(LDFLAGS)
+
 $(BUILD_DIR)/%.san.o: $(SRC_DIR)/%.c | $(BUILD_DIR)
 	$(CC) $(CFLAGS) $(SAN_FLAGS) -c $< -o $@
 
 $(BUILD_DIR):
 	mkdir -p $(BUILD_DIR)
+	mkdir -p $(BUILD_DIR)/bmp_header_info
 
 # --- Release target ------------------------------------------------
 release: CFLAGS := $(CFLAGS_RELEASE)
@@ -90,6 +105,6 @@ help: ## Show this help message
 	@echo "           make run CFLAGS+=-DVERBOSE_DEBUG"
 
 clean:
-	rm -rf $(BUILD_DIR) $(TARGET) $(TARGET_SAN)
+	rm -rf $(BUILD_DIR) $(TARGET) $(TARGET_SAN) $(TARGET_BMPINF)
 
 .PHONY: all run santest memtest roundtrip build help clean

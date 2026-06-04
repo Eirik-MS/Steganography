@@ -89,10 +89,10 @@ int read_bmp_file(char * compleatePATH, BMPImage_t *image){
     }
     fread(image->pixel, 1, image->infoHeader.biSizeImage, file);
     
-    #ifdef VERBOSE_DEBUG
-    printFileHeader(image->fileHeader);
-    printImageHeader(image->infoHeader);
-    #endif
+    //#ifdef VERBOSE_DEBUG
+    //printFileHeader(image->fileHeader);
+    //printImageHeader(image->infoHeader);
+    //#endif
     
     //free(compleatePATH);
     fclose(file);
