@@ -35,7 +35,7 @@ BMPINF_OBJS := \
 
 # Default test parameters (override on command line: make memtest ARGS="-r ...")
 ARGS ?= -d -secret Evassd.bmp -k 2 -n 3 -dir Images
-ARGS2 ?= -r -secret recovered.bmp -k 2 -dir Images
+ARGS2 ?= -r -secret recovered.bmp -k 2 -dir shadows
 
 
 # Default target
