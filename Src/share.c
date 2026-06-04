@@ -1,5 +1,6 @@
 #include "share.h"
 
+#include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
 
@@ -25,19 +26,24 @@ uint8_t mod257_mul(uint8_t a, uint8_t b) {
     return from_field(to_field(a) * to_field(b));
 }
 
-uint8_t mod257_pow(uint8_t base, unsigned exp) {
-    uint32_t result = 1;
-    uint32_t b = to_field(base);
+int mod257_pow(int base, unsigned exp)
+{
+    int result = 1;
+    int b = base % 257;
+
     while (exp > 0) {
-        if (exp & 1U) result = (result * b) % 257U;
-        b = (b * b) % 257U;
+        if (exp & 1U)
+            result = (result * b) % 257;
+
+        b = (b * b) % 257;
         exp >>= 1U;
     }
-    return (uint8_t)result;
+
+    return result;
 }
 
-uint8_t mod257_inv(uint8_t value) {
-    /* 257 is prime, so a^(257-2) gives the inverse for non-zero a */
+int mod257_inv(int value)
+{
     return mod257_pow(value, 255U);
 }
 
@@ -63,9 +69,11 @@ int matrix_solve_mod257(int n, int A[10][11], uint8_t *out) {
 
         int pivot_val = A[col][col] % 257;
         if (pivot_val < 0) pivot_val += 257;
-        uint8_t inv = mod257_inv((uint8_t)pivot_val);
+        int inv = mod257_inv(pivot_val);
         for (int j = col; j <= n; ++j) {
-            A[col][j] = (int)from_field(A[col][j] * inv);
+            int val = (A[col][j] * inv) % 257;
+            if (val < 0) val += 257;
+            A[col][j] = val;
         }
         for (int row = 0; row < n; ++row) {
             if (row == col) continue;

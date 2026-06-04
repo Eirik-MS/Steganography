@@ -213,7 +213,7 @@ static int has_bmp_extension(const char *filename) {
 void printFileHeader(BMPFileHeader_t fileHeader) {
    printf("\nType: %c%c.\n", fileHeader.bfType[0],fileHeader.bfType[1]);
    printf("Size: %d.\n", fileHeader.bfSize);
-   printf("Verify (Must be 0 0): %d %d.\n" ,fileHeader.__bfReserved1, fileHeader.__bfReserved2);
+   printf("Verify (Must be 0 0): 0x%X 0x%X.\n" ,fileHeader.__bfReserved1, fileHeader.__bfReserved2);
    printf("Offset : %d.\n", fileHeader.pxOffsetBits);
 };
 

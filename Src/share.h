@@ -6,8 +6,8 @@
 uint8_t mod257_add(uint8_t a, uint8_t b);
 uint8_t mod257_sub(uint8_t a, uint8_t b);
 uint8_t mod257_mul(uint8_t a, uint8_t b);
-uint8_t mod257_pow(uint8_t base, unsigned exp);
-uint8_t mod257_inv(uint8_t value);
+int mod257_pow(int base, unsigned exp);
+int mod257_inv(int value);
 
 void xor_with_table(uint8_t *data, const uint8_t *table, size_t len);
 
