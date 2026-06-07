@@ -57,7 +57,7 @@ Example commands for distribute and recovery of images
 ``` bash
 pixlhide -d -secret Evassd.bmp -k 2 -n 3 -dir Images
 
-pixlhide -r -secret Out.bmp -k 2 -dir Images/shadows
+pixlhide -r -secret Out.bmp -k 2 -dir shadows
 ```
 
 ## Implementation notes
