@@ -81,3 +81,10 @@ pixlhide -r -secret Out.bmp -k 2 -dir shadows
 ### Padding behavior
 - The implementation pads the randomized image data to a multiple of `k` when needed.
 - This allows testing and recovery across multiple `k` values without requiring the secret pixel count to be divisible by `k`.
+
+# Improvments from professor:
+Executable: compiles well, readme works well; 
+- when no arguments are provided, it doesn't clearly indicate how to use it. (This would be important because otherwise you have to go to the README to see what parameters are missing);
+- in distribution, it considers the secret to be in the same path as the carriers (it shouldn't be like this, it should read it from the path passed to it, and it ends up being both the secret and the carrier);
+- it doesn't allow using k = 10, but it does allow k = 9;
+- Report: very good. The only observable issue is that it doesn't say how many LSB bits it takes depending on k.
